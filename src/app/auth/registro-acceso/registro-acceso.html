@@ -5,7 +5,7 @@
   </app-panel-marca>
 
   <section class="flex flex-1 items-center justify-center px-8 py-8">
-    <form class="tarjeta flex w-[480px] flex-col gap-5 p-10">
+    <form [formGroup]="accesoForm" (ngSubmit)="continuar()" class="tarjeta flex w-[480px] flex-col gap-5 p-10">
       <div class="flex items-center gap-2.5 text-[13px] font-semibold whitespace-nowrap">
         <span class="flex size-[26px] items-center justify-center rounded-full bg-marino text-white">1</span><span class="text-marino">Datos de acceso</span>
         <span class="h-0.5 w-7 bg-borde"></span>
@@ -15,19 +15,77 @@
         <h2 class="text-[28px] font-bold text-marino">Crea tu cuenta</h2>
         <p class="text-[15px] text-texto-suave">Paso 1 de 2 · Datos de acceso</p>
       </div>
-      <label><span class="etiqueta">Nombre y apellidos</span><input type="text" class="campo" placeholder="Ej.: Antonio Ruiz" /></label>
+      <label>
+        <span class="etiqueta">Nombre</span>
+        <input type="text" formControlName="name" class="campo" placeholder="Ej.: Antonio" />
+        @if (accesoForm.controls.name.touched && accesoForm.controls.name.hasError('required')) {
+          <p class="mt-1.5 text-sm text-rojo">⚠ Escribe tu nombre.</p>
+        }
+        @if (accesoForm.controls.name.touched && accesoForm.controls.name.hasError('minlength')) {
+          <p class="mt-1.5 text-sm text-rojo">⚠ El nombre tiene al menos 2 letras.</p>
+        }
+      </label>
       <div class="flex gap-3.5">
-        <label class="min-w-0 flex-1"><span class="etiqueta">Correo electrónico</span><input type="email" class="campo" placeholder="taller@correo.com" /></label>
-        <label class="min-w-0 flex-1"><span class="etiqueta">Teléfono</span><input type="tel" class="campo" placeholder="+34 600 000 000" /></label>
+        <label class="min-w-0 flex-1">
+          <span class="etiqueta">Primer apellido</span>
+          <input type="text" formControlName="apellido1" class="campo" placeholder="Ej.: Ruiz" />
+          @if (accesoForm.controls.apellido1.touched && accesoForm.controls.apellido1.hasError('required')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el primer apellido.</p>
+          }
+          @if (accesoForm.controls.apellido1.touched && accesoForm.controls.apellido1.hasError('minlength')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Tiene al menos 2 letras.</p>
+          }
+        </label>
+        <label class="min-w-0 flex-1">
+          <span class="etiqueta">Segundo apellido</span>
+          <input type="text" formControlName="apellido2" class="campo" placeholder="Opcional" />
+        </label>
       </div>
       <div class="flex gap-3.5">
-        <label class="min-w-0 flex-1"><span class="etiqueta">Contraseña</span><span class="relative block"><input type="password" class="campo pr-10" placeholder="Mínimo 8 caracteres" /><img src="icons/ojo.svg" alt="" class="absolute top-4 right-3.5 size-[18px]" /></span></label>
-        <label class="min-w-0 flex-1"><span class="etiqueta">Repetir contraseña</span><input type="password" class="campo" placeholder="••••••••" /></label>
+        <label class="min-w-0 flex-1">
+          <span class="etiqueta">Correo electrónico</span>
+          <input type="email" formControlName="email" class="campo" placeholder="taller@correo.com" />
+          @if (accesoForm.controls.email.touched && accesoForm.controls.email.hasError('required')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el correo.</p>
+          }
+          @if (accesoForm.controls.email.touched && accesoForm.controls.email.hasError('email')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ El correo no es válido.</p>
+          }
+        </label>
+        <label class="min-w-0 flex-1">
+          <span class="etiqueta">Teléfono</span>
+          <input type="tel" formControlName="telefono" class="campo" placeholder="+34 600 000 000" />
+          @if (accesoForm.controls.telefono.touched && accesoForm.controls.telefono.hasError('required')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el teléfono.</p>
+          }
+          @if (accesoForm.controls.telefono.touched && accesoForm.controls.telefono.hasError('minlength')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Tiene al menos 9 números.</p>
+          }
+        </label>
+      </div>
+      <div class="flex gap-3.5">
+        <label class="min-w-0 flex-1">
+          <span class="etiqueta">Contraseña</span>
+          <span class="relative block"><input type="password" formControlName="password" class="campo pr-10" placeholder="Mínimo 8 caracteres" /><img src="icons/ojo.svg" alt="" class="absolute top-4 right-3.5 size-[18px]" /></span>
+          @if (accesoForm.controls.password.touched && accesoForm.controls.password.hasError('required')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe la contraseña.</p>
+          }
+          @if (accesoForm.controls.password.touched && accesoForm.controls.password.hasError('minlength')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Mínimo 8 caracteres.</p>
+          }
+        </label>
+        <label class="min-w-0 flex-1">
+          <span class="etiqueta">Repetir contraseña</span>
+          <input type="password" formControlName="repetir" class="campo" placeholder="••••••••" />
+          @if (accesoForm.controls.repetir.touched && accesoForm.hasError('contrasenasDistintas')) {
+            <p class="mt-1.5 text-sm text-rojo">⚠ Las contraseñas no coinciden.</p>
+          }
+        </label>
       </div>
       <label class="flex items-start gap-2.5 text-sm text-[#33444d]">
-        <input type="checkbox" checked class="mt-0.5 size-[18px] accent-petroleo" />Acepto las condiciones de uso y la política de privacidad
+        <input type="checkbox" formControlName="condiciones" class="mt-0.5 size-[18px] accent-petroleo" />Acepto las condiciones de uso y la política de privacidad
       </label>
-      <button type="button" class="btn-primario">Continuar</button>
+      <button type="submit" class="btn-primario disabled:opacity-50" [disabled]="accesoForm.invalid">Continuar</button>
       <p class="text-center text-sm text-texto-suave">¿Ya tienes cuenta? <a routerLink="/login" class="cursor-pointer font-semibold text-marino">Inicia sesión</a></p>
     </form>
   </section>

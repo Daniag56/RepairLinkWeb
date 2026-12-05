@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { Respuesta,Usuario } from './usuario';
+import { DatosAcceso, Respuesta, Usuario } from './usuario';
 import { Observable, tap } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
@@ -16,6 +16,16 @@ export class Auth {
       tap((respuesta) => {
         localStorage.setItem('token',respuesta.token);
         localStorage.setItem('usuario',JSON.stringify(respuesta.user))
+      })
+    )
+  }
+
+  register(datos: DatosAcceso): Observable<Respuesta> {
+    return this.http.post<Respuesta>(`${this.url}/register`, { ...datos, role: 'TALLER' })
+    .pipe(
+      tap((respuesta) => {
+        localStorage.setItem('token', respuesta.token);
+        localStorage.setItem('usuario', JSON.stringify(respuesta.user));
       })
     )
   }
