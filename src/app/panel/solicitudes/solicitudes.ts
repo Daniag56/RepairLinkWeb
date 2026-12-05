@@ -12,6 +12,7 @@ import { Solicitud } from '../solicitud';
 export class Solicitudes implements OnInit {
   private citasApi = inject(CitasApi);
   solicitudes: Solicitud[] = [];
+  // nombres de los dias en el orden de getDay(), que empieza en domingo
   dias = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
 
   ngOnInit(): void {

@@ -10,6 +10,7 @@ import { Confirmacion } from '../../compartido/confirmacion';
 export class Festivos {
   private confirmacion = inject(Confirmacion);
 
+  // pide confirmacion, de momento solo lo saca por consola
   quitarFestivo(nombre:string){
     if(this.confirmacion.preguntar("¿Está seguro de que desea quitar el festivo " + nombre + "?")){
       console.log("Festivo quitado: " + nombre);

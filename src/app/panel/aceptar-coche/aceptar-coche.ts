@@ -19,6 +19,7 @@ export class AceptarCoche implements OnInit {
     });
   }
 
+  // iniciales del cliente (Marta Lopez -> ML)
   get iniciales(): string {
     if (!this.cita) {
       return '';

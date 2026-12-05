@@ -26,6 +26,7 @@ export class Coches implements OnInit {
     return this.coches.filter(coche => coche.estado === 'listo').length;
   }
 
+  // abre el detalle del coche pulsado
   onSeleccionarCoche(coche: Coche): void {
     this.router.navigate(['/coches', coche.id]);
   }

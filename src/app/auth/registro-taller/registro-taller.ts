@@ -29,15 +29,18 @@ export class RegistroTaller implements OnInit {
     cif: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9]{9}$/)]],
     direccionTaller: ['', Validators.required],
     horarioTaller: ['', Validators.required],
+    // servicios elegidos, al menos uno
     servicios: [[] as string[], Validators.required],
   });
 
+  // sin datos del paso 1 vuelve al paso 1
   ngOnInit(): void {
     if (!this.registro.datosAcceso()) {
       this.router.navigate(['/registro']);
     }
   }
 
+  // marca o desmarca un servicio
   cambiarServicio(servicio: string): void {
     const servicios = this.tallerForm.controls.servicios;
     if (servicios.value.includes(servicio)) {
@@ -60,14 +63,17 @@ export class RegistroTaller implements OnInit {
     const taller = {
       nombreTaller,
       cif: cif.toUpperCase(),
+      // los servicios se mandan en un texto
       tipoTaller: servicios.join(', '),
       direccionTaller,
       horarioTaller,
     };
 
+    // si la cuenta ya se creo antes solo crea el taller
     const cuentaCreada = this.auth.getUsuario()?.email === acceso.email;
     const peticion = cuentaCreada
       ? this.registro.crearTaller(taller)
+      // crea la cuenta y despues el taller
       : this.auth.register(acceso).pipe(switchMap(() => this.registro.crearTaller(taller)));
 
     peticion.subscribe({
@@ -77,6 +83,7 @@ export class RegistroTaller implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.enviando.set(false);
+        // con cuenta creada el 409 es por el cif
         const yaHayCuenta = this.auth.getUsuario()?.email === acceso.email;
         if (err.status === HttpStatusCode.Conflict && yaHayCuenta) {
           this.error.set('Ya hay un taller registrado con ese CIF.');

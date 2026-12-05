@@ -27,6 +27,7 @@ export class DetalleReparacion implements OnInit {
   });
 
   ngOnInit(): void {
+    // coge el id de la url y pide ese coche
     this.route.params
       .pipe(
         switchMap((params) => {
@@ -36,6 +37,7 @@ export class DetalleReparacion implements OnInit {
       .subscribe((data) => {
         this.coche = data;
         if (data) {
+          // pone en el select el estado actual
           this.estadoForm.setValue({ estado: data.estado });
         }
       });
@@ -46,8 +48,10 @@ export class DetalleReparacion implements OnInit {
       return;
     }
 
+    // copia del coche con el estado nuevo
     const cocheActualizado: Coche = {
       ...this.coche,
+      // el valor del select como EstadoReparacion
       estado: this.estadoForm.controls.estado.value as EstadoReparacion,
     };
 

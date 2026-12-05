@@ -13,5 +13,6 @@ export class MenuLateral {
   private auth = inject(Auth);
 
 
+  // usuario con sesion para el pie del menu
   usuario = this.auth.getUsuario();
 }

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { Coche } from './coche';
 
+// coches de prueba hasta que haya endpoint
 @Injectable({
   providedIn: 'root',
 })
@@ -23,6 +24,7 @@ export class CocheApi {
     return of(this.coches.find(coche => coche.id === id));
   }
 
+  // cambia el coche con ese id
   updateCoche(cocheActualizado: Coche): Observable<Coche> {
     this.coches = this.coches.map((coche) => (coche.id ===
       cocheActualizado.id ? cocheActualizado : coche)

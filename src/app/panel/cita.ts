@@ -12,6 +12,7 @@ export interface Cita {
   clienteNuevo: boolean;
 }
 
+// texto y clase de la celda de cada estado de cita
 export const ESTADOS_CITA: Record<EstadoCita, { texto: string; celda: string }> = {
   confirmada: { texto: 'Por llegar', celda: 'cita-confirmada' },
   pendiente: { texto: 'Pendiente', celda: 'cita-pendiente' },

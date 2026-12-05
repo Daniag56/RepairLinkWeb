@@ -9,8 +9,10 @@ export class Registro {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/talleres`;
 
+  // datos del paso 1 guardados hasta acabar el paso 2
   datosAcceso = signal<DatosAcceso | null>(null);
 
+  // crea el taller del usuario con sesion
   crearTaller(datos: DatosTaller): Observable<Taller> {
     return this.http.post<Taller>(this.url, datos);
   }

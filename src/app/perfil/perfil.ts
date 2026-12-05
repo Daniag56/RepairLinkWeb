@@ -12,6 +12,7 @@ export class Perfil {
   private auth = inject(Auth);
   private router = inject(Router);
 
+  // borra la sesion y vuelve al login
   cerrarSesion(): void{
     this.auth.logout();
     this.router.navigate(['/login'])
