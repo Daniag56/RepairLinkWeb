@@ -9,7 +9,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // registra el interceptor del token
     provideHttpClient(withInterceptors([authInterceptor])),
+    // usa nuestro manejador de errores
     { provide: ErrorHandler, useClass: AppErrorHandler },
   ],
 };

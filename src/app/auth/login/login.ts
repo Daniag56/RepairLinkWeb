@@ -37,6 +37,7 @@ export class Login {
       },
       error: (err:HttpErrorResponse) => {
         this.enviando.set(false);
+        // 401 es correo o clave incorrectos
         if (err.status === 401) {
           this.error.set('Correo o contraseña incorrectos.');
         }else{

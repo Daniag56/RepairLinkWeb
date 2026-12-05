@@ -16,10 +16,12 @@ interface HoraCita {
 })
 export class ListaHoras {
   fecha = input.required<Date>();
+  // citas que le pasa la agenda
   citas = input<Cita[]>([]);
 
   private horasDelDia = ['09:00', '10:00', '11:00', '12:00', '13:00', '16:00', '17:00', '18:00'];
 
+  // horas del dia marcando las que tienen cita
   get horas(): HoraCita[] {
     return this.horasDelDia.map((hora) => {
       const cita = this.citas().find(

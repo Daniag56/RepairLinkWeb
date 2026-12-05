@@ -28,6 +28,7 @@ import { Perfil } from './perfil/perfil';
 import { authGuard, guestGuard } from './auth/auth-guard';
 
 export const routes: Routes = [
+  // login solo sin sesion
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'registro', component: RegistroAcceso },
   { path: 'registro/taller', component: RegistroTaller },
@@ -37,6 +38,7 @@ export const routes: Routes = [
   { path: 'recuperar/nueva', component: NuevaContrasena },
   { path: 'estilos', component: GuiaEstilos },
   {
+    // paginas del panel dentro del Shell, solo con sesion
     path: '',
     component: Shell,
     canActivate: [authGuard],
@@ -48,6 +50,7 @@ export const routes: Routes = [
       { path: 'coches', component: Coches },
       { path: 'coches/aceptar', component: AceptarCoche },
       { path: 'coches/presupuesto', component: NuevoPresupuesto },
+      // detalle de un coche por su id
       { path: 'coches/:id', component: DetalleReparacion },
       { path: 'clientes', component: Clientes },
       { path: 'clientes/ficha', component: FichaCliente },
@@ -55,6 +58,7 @@ export const routes: Routes = [
       { path: 'perfil', component: Perfil },
       { path: 'ajustes/promociones/nueva', component: NuevaPromocion },
       {
+        // pestanas de ajustes como rutas hijas
         path: 'ajustes',
         component: Ajustes,
         children: [
@@ -67,5 +71,6 @@ export const routes: Routes = [
       },
     ],
   },
+  // rutas que no existen van al panel
   { path: '**', redirectTo: 'panel' },
 ];

@@ -21,6 +21,7 @@
       <span class="w-[250px] shrink-0">VEHÍCULO</span><span class="w-[160px] shrink-0">CLIENTE</span><span class="w-[250px] shrink-0">TRABAJO</span><span class="w-[170px] shrink-0">ESTADO</span><span class="w-[90px] shrink-0">ENTRADA</span>
     </div>
 
+    <!-- sin borde en la ultima fila, (seleccionar) abre el detalle -->
     @for (coche of coches; track coche.id; let ultimo = $last) {
       <app-fila-coche class="border-separador" [class.border-b]="!ultimo" [coche]="coche" (seleccionar)="onSeleccionarCoche($event)" />
     } @empty {

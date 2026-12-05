@@ -9,6 +9,7 @@ import { Coche, ESTADOS_REPARACION } from '../coche';
 })
 export class FilaCoche {
   coche = input.required<Coche>();
+  // avisa al padre del coche pulsado
   seleccionar = output<Coche>();
 
   estados = ESTADOS_REPARACION;

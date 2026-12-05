@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { PanelMarca } from '../panel-marca/panel-marca';
 import { Registro } from '../registro';
 
+// error contrasenasDistintas si las dos claves no coinciden
 export const contrasenasIguales: ValidatorFn = (grupo) => {
   const password = grupo.get('password')?.value;
   const repetir = grupo.get('repetir')?.value;
@@ -35,6 +36,7 @@ export class RegistroAcceso implements OnInit {
     { validators: contrasenasIguales },
   );
 
+  // al volver del paso 2 rellena el formulario con lo que habia
   ngOnInit(): void {
     const datos = this.registro.datosAcceso();
     if (datos) {
@@ -50,6 +52,7 @@ export class RegistroAcceso implements OnInit {
     this.registro.datosAcceso.set({
       name,
       apellido1,
+      // si esta vacio no se manda
       apellido2: apellido2 || undefined,
       email,
       telefono,

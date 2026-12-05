@@ -6,6 +6,7 @@ export interface Usuario {
   createdAt: string;
 }
 
+// respuesta de la api en login y register
 export interface Respuesta{
   user: Usuario;
   token: string;
@@ -20,6 +21,7 @@ export interface DatosAcceso {
   password: string;
 }
 
+// datos que se mandan a POST /api/talleres
 export interface DatosTaller {
   nombreTaller: string;
   cif: string;

@@ -10,6 +10,7 @@ export class Auth {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/auth`;
 
+  // hace login y guarda el token y el usuario en localStorage
   login(email: string, password: string): Observable<Respuesta> {
     return this.http.post<Respuesta>(`${this.url}/login`, {email,password})
     .pipe(
@@ -20,6 +21,7 @@ export class Auth {
     )
   }
 
+  // crea la cuenta con rol TALLER y guarda la sesion igual que login
   register(datos: DatosAcceso): Observable<Respuesta> {
     return this.http.post<Respuesta>(`${this.url}/register`, { ...datos, role: 'TALLER' })
     .pipe(
@@ -39,11 +41,13 @@ export class Auth {
     return localStorage.getItem('token')
   }
 
+  // usuario guardado en localStorage
   getUsuario(): Usuario | null{
     const datos = localStorage.getItem('usuario');
     return datos ? JSON.parse(datos) : null;
   }
 
+  // mira si hay token guardado
   isAuthenticated(): boolean {
     return this.getToken() !== null;
   }

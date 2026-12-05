@@ -18,6 +18,7 @@ export class Agenda implements OnInit {
   solicitudes: Solicitud[] = [];
   estados = ESTADOS_CITA;
 
+  // semana fija de los datos de prueba
   hoy = new Date('2026-10-08');
   dias = [
     new Date('2026-10-05'),
@@ -28,6 +29,7 @@ export class Agenda implements OnInit {
     new Date('2026-10-10'),
   ];
   nombresDias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  // horas de la cuadricula, de 14 a 16 cerrado
   horas = ['09:00', '10:00', '11:00', '12:00', '13:00', '16:00', '17:00', '18:00'];
 
   ngOnInit(): void {
@@ -47,10 +49,12 @@ export class Agenda implements OnInit {
     this.fechaSeleccionada = fecha;
   }
 
+  // compara solo el dia, sin la hora
   esHoy(dia: Date): boolean {
     return dia.toDateString() === this.hoy.toDateString();
   }
 
+  // cita de esa celda, mira solo la hora en punto (16:30 va en la fila de las 16)
   citaEn(dia: Date, hora: string): Cita | undefined {
     return this.citas.find(
       (cita) =>
@@ -59,6 +63,7 @@ export class Agenda implements OnInit {
     );
   }
 
+  // solicitud pendiente de esa celda
   solicitudEn(dia: Date, hora: string): Solicitud | undefined {
     return this.solicitudes.find(
       (solicitud) =>
@@ -68,6 +73,7 @@ export class Agenda implements OnInit {
     );
   }
 
+  // sabado por la tarde cerrado (getDay() 6 es sabado)
   cerrado(dia: Date, hora: string): boolean {
     return dia.getDay() === 6 && hora >= '16:00';
   }

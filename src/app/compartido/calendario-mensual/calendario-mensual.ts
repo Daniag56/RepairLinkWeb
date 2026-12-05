@@ -18,8 +18,10 @@ export class CalendarioMensual {
   dias: DiaCalendario[] = [];
   fechaSeleccionada: Date | null = null;
 
+  // avisa a la agenda del dia elegido
   diaSeleccionado = output<Date>();
 
+  // la semana empieza en lunes
   diasSemana = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
   constructor() {
@@ -33,6 +35,7 @@ export class CalendarioMensual {
     });
   }
 
+  // pasa al dia 1 del mes anterior
   mesAnterior(): void {
     this.mesActual = new Date(
       this.mesActual.getFullYear(),
@@ -53,6 +56,7 @@ export class CalendarioMensual {
     this.actualizarCalendario();
   }
 
+  // solo se eligen dias del mes actual
   seleccionarDia(dia: DiaCalendario): void {
     if (!dia.esMesActual) {
       return;
@@ -62,6 +66,7 @@ export class CalendarioMensual {
     this.diaSeleccionado.emit(dia.fecha);
   }
 
+  // compara la fecha sin la hora
   esSeleccionado(dia: DiaCalendario): boolean {
     return (
       this.fechaSeleccionada !== null &&
@@ -78,6 +83,7 @@ export class CalendarioMensual {
       1,
     );
 
+    // dias del mes anterior antes del dia 1, con el lunes como 0
     const desplazamiento = (primerDia.getDay() + 6) % 7;
 
     const inicio = new Date(
@@ -86,6 +92,7 @@ export class CalendarioMensual {
       1 - desplazamiento,
     );
 
+    // 42 casillas, 6 semanas
     this.dias = Array.from({ length: 42 }, (_, indice) => {
       const fecha = new Date(
         inicio.getFullYear(),
@@ -102,6 +109,7 @@ export class CalendarioMensual {
     });
   }
 
+  // estado inventado segun el dia, falta sacarlo de las citas
   private obtenerEstado(fecha: Date): 'libre' | 'pocas' | 'completo' {
     const dia = fecha.getDate();
 

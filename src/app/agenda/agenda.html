@@ -59,6 +59,7 @@
       <div class="flex items-start gap-1.5">
         <p class="w-14 shrink-0 pt-1.5 text-xs text-texto-suave">{{ hora }}</p>
         @for (dia of dias; track dia.getTime()) {
+          <!-- cada celda pinta la cita, si no la solicitud pendiente, si no cerrado o libre -->
           @let cita = citaEn(dia, hora);
           @let solicitud = solicitudEn(dia, hora);
           @if (cita) {

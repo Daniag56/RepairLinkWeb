@@ -12,6 +12,7 @@ export interface Coche{
   fechaEntrada: Date;
 }
 
+// texto y color de la etiqueta de cada estado
 export const ESTADOS_REPARACION: Record<EstadoReparacion, {texto: string;
 badge: string}> = {
   en_revision: {texto: 'En revisión', badge: 'badge-azul'},

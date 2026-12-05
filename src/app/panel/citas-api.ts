@@ -3,10 +3,12 @@ import { Observable, of } from 'rxjs';
 import { Cita } from './cita';
 import { Solicitud } from './solicitud';
 
+// citas y solicitudes de prueba hasta que haya endpoint
 @Injectable({
   providedIn: 'root',
 })
 export class CitasApi {
+  // dia de hoy fijo para los datos de prueba
   private hoy = new Date('2026-10-08');
 
   private citas: Cita[] = [
@@ -28,14 +30,17 @@ export class CitasApi {
     { id: 3, fecha: new Date('2026-10-12'), hora: '16:30', cliente: 'Sofía Navarro', vehiculo: 'Seat Ibiza', matricula: '8842 JHM', motivo: 'Neumáticos', comentario: 'Pinchazo en la rueda trasera', estado: 'pendiente', clienteNuevo: true },
   ];
 
+  // devuelven los datos como observable con of()
   getCitas(): Observable<Cita[]> {
     return of(this.citas);
   }
 
+  // citas de hoy, las fechas se comparan con getTime()
   getCitasHoy(): Observable<Cita[]> {
     return of(this.citas.filter((cita) => cita.fecha.getTime() === this.hoy.getTime()));
   }
 
+  // primera cita pendiente de hoy, la usa aceptar coche
   getSiguientePendiente(): Observable<Cita | undefined> {
     return of(
       this.citas.find(
