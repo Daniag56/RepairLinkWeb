@@ -1,6 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { switchMap } from 'rxjs';
+import { Auth } from '../auth';
 import { PanelMarca } from '../panel-marca/panel-marca';
 import { Registro } from '../registro';
 
@@ -11,9 +14,13 @@ import { Registro } from '../registro';
   templateUrl: './registro-taller.html',
 })
 export class RegistroTaller implements OnInit {
+  private auth = inject(Auth);
   private registro = inject(Registro);
   private router = inject(Router);
   private builder = inject(FormBuilder);
+
+  enviando = signal(false);
+  error = signal('');
 
   serviciosPosibles = ['Mecánica', 'Frenos', 'Neumáticos', 'Aceite', 'ITV', 'Eléctrico', 'Chapa y pintura'];
 
@@ -42,8 +49,45 @@ export class RegistroTaller implements OnInit {
   }
 
   crear(): void {
-    if (this.tallerForm.invalid) {
+    const acceso = this.registro.datosAcceso();
+    if (this.tallerForm.invalid || !acceso) {
       return;
     }
+    this.enviando.set(true);
+    this.error.set('');
+
+    const { nombreTaller, cif, direccionTaller, horarioTaller, servicios } = this.tallerForm.getRawValue();
+    const taller = {
+      nombreTaller,
+      cif: cif.toUpperCase(),
+      tipoTaller: servicios.join(', '),
+      direccionTaller,
+      horarioTaller,
+    };
+
+    const cuentaCreada = this.auth.getUsuario()?.email === acceso.email;
+    const peticion = cuentaCreada
+      ? this.registro.crearTaller(taller)
+      : this.auth.register(acceso).pipe(switchMap(() => this.registro.crearTaller(taller)));
+
+    peticion.subscribe({
+      next: () => {
+        this.registro.datosAcceso.set(null);
+        this.router.navigate(['/registro/completado']);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.enviando.set(false);
+        const yaHayCuenta = this.auth.getUsuario()?.email === acceso.email;
+        if (err.status === HttpStatusCode.Conflict && yaHayCuenta) {
+          this.error.set('Ya hay un taller registrado con ese CIF.');
+        } else if (err.status === HttpStatusCode.Conflict) {
+          this.error.set('Ese correo ya está registrado. Vuelve atrás y usa otro.');
+        } else if (err.status === HttpStatusCode.BadRequest) {
+          this.error.set('Faltan datos o alguno no es válido. Revisa los dos pasos.');
+        } else {
+          this.error.set('No se ha podido conectar con el servidor.');
+        }
+      },
+    });
   }
 }

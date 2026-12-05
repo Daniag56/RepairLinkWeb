@@ -19,3 +19,17 @@ export interface DatosAcceso {
   telefono: string;
   password: string;
 }
+
+export interface DatosTaller {
+  nombreTaller: string;
+  cif: string;
+  tipoTaller: string;
+  direccionTaller: string;
+  horarioTaller: string;
+}
+
+export interface Taller extends DatosTaller {
+  id: number;
+  puntosTaller: number;
+  userId: number;
+}

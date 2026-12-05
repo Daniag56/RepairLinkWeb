@@ -15,6 +15,9 @@
         <h2 class="text-[28px] font-bold text-marino">Datos del taller</h2>
         <p class="text-[15px] text-texto-suave">Paso 2 de 2 · Así te verán los clientes</p>
       </div>
+      @if (error()) {
+        <p class="rounded-xl bg-rojo-fondo px-4 py-3 text-sm text-rojo">⚠ {{ error() }}</p>
+      }
       <label>
         <span class="etiqueta">Nombre del taller</span>
         <input type="text" formControlName="nombreTaller" class="campo" placeholder="Ej.: Talleres Hermanos Ruiz" />
@@ -61,7 +64,13 @@
       </div>
       <div class="flex gap-3">
         <button type="button" routerLink="/registro" class="btn-secundario min-w-0 flex-1">Atrás</button>
-        <button type="submit" class="btn-primario min-w-0 flex-1 disabled:opacity-50" [disabled]="tallerForm.invalid">Crear taller</button>
+        <button type="submit" class="btn-primario min-w-0 flex-1 disabled:opacity-50" [disabled]="tallerForm.invalid || enviando()">
+          @if (enviando()) {
+            Creando...
+          } @else {
+            Crear taller
+          }
+        </button>
       </div>
     </form>
   </section>
