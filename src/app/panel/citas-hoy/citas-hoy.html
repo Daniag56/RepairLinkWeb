@@ -1,26 +1,14 @@
 
 <app-tarjeta titulo="Citas de hoy" enlace="Ver todas">
-  <app-tarjeta-cita
-    hora="09:00"
-    cliente="Carlos Méndez"
-    vehiculo="Peugeot 208"
-    motivo="Neumáticos"
-    estado="En taller"
-  />
-
-  <app-tarjeta-cita
-    hora="16:30"
-    cliente="Marta López"
-    vehiculo="SEAT León"
-    motivo="Frenos"
-    estado="Pendiente"
-  />
-
-  <app-tarjeta-cita
-    hora="18:00"
-    cliente="Javier Ortega"
-    vehiculo="Ford Focus"
-    motivo="Aceite"
-    estado="Por llegar"
-  />
+  @for (cita of citas; track cita.id) {
+    <app-tarjeta-cita
+      [hora]="cita.hora"
+      [cliente]="cita.cliente"
+      [vehiculo]="cita.vehiculo"
+      [motivo]="cita.motivo"
+      [estado]="estados[cita.estado].texto"
+    />
+  } @empty {
+    <app-sin-resultados titulo="No hay citas hoy" descripcion="Cuando un cliente pida cita aparecerá aquí." />
+  }
 </app-tarjeta>

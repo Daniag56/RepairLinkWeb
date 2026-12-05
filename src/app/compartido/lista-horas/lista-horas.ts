@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { Cita } from '../../panel/cita';
 
 interface HoraCita {
   hora: string;
@@ -15,17 +16,23 @@ interface HoraCita {
 })
 export class ListaHoras {
   fecha = input.required<Date>();
+  citas = input<Cita[]>([]);
 
-  horas: HoraCita[] = [
-    { hora: '09:00', ocupada: true, cliente: 'Carlos Méndez', motivo: 'Neumáticos' },
-    { hora: '10:00', ocupada: false },
-    { hora: '11:00', ocupada: true, cliente: 'Laura Gómez', motivo: 'Revisión' },
-    { hora: '12:00', ocupada: false },
-    { hora: '13:00', ocupada: false },
-    { hora: '16:00', ocupada: true, cliente: 'Marta López', motivo: 'Frenos' },
-    { hora: '17:00', ocupada: false },
-    { hora: '18:00', ocupada: true, cliente: 'Javier Ortega', motivo: 'Aceite' },
-  ];
+  private horasDelDia = ['09:00', '10:00', '11:00', '12:00', '13:00', '16:00', '17:00', '18:00'];
+
+  get horas(): HoraCita[] {
+    return this.horasDelDia.map((hora) => {
+      const cita = this.citas().find(
+        (cita) =>
+          cita.fecha.toDateString() === this.fecha().toDateString() &&
+          cita.hora.slice(0, 2) === hora.slice(0, 2),
+      );
+      if (cita) {
+        return { hora, ocupada: true, cliente: cita.cliente, motivo: cita.motivo };
+      }
+      return { hora, ocupada: false };
+    });
+  }
 
   get fechaFormateada(): string {
     return this.fecha().toLocaleDateString('es-ES', {
