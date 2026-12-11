@@ -56,7 +56,7 @@
         <a routerLink="/recuperar" class="cursor-pointer font-semibold text-marino">¿Has olvidado la contraseña?</a>
       </div>
 
-      <button type="submit" class="btn-naranja py-[13px]" [disabled]="loginForm.invalid || enviando()">
+      <button type="submit" class="btn-naranja" [disabled]="loginForm.invalid || enviando()">
         @if (enviando()) {
           Entrando...
         } @else {
