@@ -3,8 +3,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {FormBuilder, ReactiveFormsModule,Validators} from '@angular/forms'
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../auth';
+import { PanelMarca } from '../panel-marca/panel-marca';
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [PanelMarca, ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
