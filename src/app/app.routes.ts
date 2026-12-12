@@ -1,72 +1,137 @@
 import { Routes } from '@angular/router';
-import { Agenda } from './agenda/agenda';
-import { Ajustes } from './ajustes/ajustes';
-import { Festivos } from './ajustes/festivos/festivos';
-import { Horario } from './ajustes/horario/horario';
-import { NuevaPromocion } from './ajustes/nueva-promocion/nueva-promocion';
-import { Promociones } from './ajustes/promociones/promociones';
-import { Vacaciones } from './ajustes/vacaciones/vacaciones';
-import { Login } from './auth/login/login';
-import { NuevaContrasena } from './auth/nueva-contrasena/nueva-contrasena';
-import { RecuperarContrasena } from './auth/recuperar-contrasena/recuperar-contrasena';
-import { RegistroAcceso } from './auth/registro-acceso/registro-acceso';
-import { RegistroCompletado } from './auth/registro-completado/registro-completado';
-import { RegistroTaller } from './auth/registro-taller/registro-taller';
-import { RevisaCorreo } from './auth/revisa-correo/revisa-correo';
-import { Clientes } from './clientes/clientes';
-import { FichaCliente } from './clientes/ficha-cliente/ficha-cliente';
-import { Coches } from './coches/coches';
-import { DetalleReparacion } from './coches/detalle-reparacion/detalle-reparacion';
-import { NuevoPresupuesto } from './coches/nuevo-presupuesto/nuevo-presupuesto';
-import { GuiaEstilos } from './guia-estilos/guia-estilos';
-import { Shell } from './layout/shell/shell';
-import { Mensajes } from './mensajes/mensajes';
-import { AceptarCoche } from './panel/aceptar-coche/aceptar-coche';
-import { Panel } from './panel/panel';
-import { Solicitudes } from './panel/solicitudes/solicitudes';
-import { Perfil } from './perfil/perfil';
 import { authGuard, guestGuard } from './auth/auth-guard';
 
 export const routes: Routes = [
   // login solo sin sesion
-  { path: 'login', component: Login, canActivate: [guestGuard] },
-  { path: 'registro', component: RegistroAcceso },
-  { path: 'registro/taller', component: RegistroTaller },
-  { path: 'registro/completado', component: RegistroCompletado },
-  { path: 'recuperar', component: RecuperarContrasena },
-  { path: 'recuperar/correo', component: RevisaCorreo },
-  { path: 'recuperar/nueva', component: NuevaContrasena },
-  { path: 'estilos', component: GuiaEstilos },
+  {
+    path: 'login',
+    loadComponent: () => import('./auth/login/login').then((m) => m.Login),
+    canActivate: [guestGuard],
+  },
+  {
+    path: 'registro',
+    loadComponent: () =>
+      import('./auth/registro-acceso/registro-acceso').then((m) => m.RegistroAcceso),
+  },
+  {
+    path: 'registro/taller',
+    loadComponent: () =>
+      import('./auth/registro-taller/registro-taller').then((m) => m.RegistroTaller),
+  },
+  {
+    path: 'registro/completado',
+    loadComponent: () =>
+      import('./auth/registro-completado/registro-completado').then((m) => m.RegistroCompletado),
+  },
+  {
+    path: 'recuperar',
+    loadComponent: () =>
+      import('./auth/recuperar-contrasena/recuperar-contrasena').then(
+        (m) => m.RecuperarContrasena,
+      ),
+  },
+  {
+    path: 'recuperar/correo',
+    loadComponent: () =>
+      import('./auth/revisa-correo/revisa-correo').then((m) => m.RevisaCorreo),
+  },
+  {
+    path: 'recuperar/nueva',
+    loadComponent: () =>
+      import('./auth/nueva-contrasena/nueva-contrasena').then((m) => m.NuevaContrasena),
+  },
+  {
+    path: 'estilos',
+    loadComponent: () => import('./guia-estilos/guia-estilos').then((m) => m.GuiaEstilos),
+  },
   {
     // paginas del panel dentro del Shell, solo con sesion
     path: '',
-    component: Shell,
+    loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
     canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'panel' },
-      { path: 'panel', component: Panel },
-      { path: 'agenda', component: Agenda },
-      { path: 'agenda/solicitudes', component: Solicitudes },
-      { path: 'coches', component: Coches },
-      { path: 'coches/aceptar', component: AceptarCoche },
-      { path: 'coches/presupuesto', component: NuevoPresupuesto },
+      {
+        path: 'panel',
+        loadComponent: () => import('./panel/panel').then((m) => m.Panel),
+      },
+      {
+        path: 'agenda',
+        loadComponent: () => import('./agenda/agenda').then((m) => m.Agenda),
+      },
+      {
+        path: 'agenda/solicitudes',
+        loadComponent: () =>
+          import('./panel/solicitudes/solicitudes').then((m) => m.Solicitudes),
+      },
+      {
+        path: 'coches',
+        loadComponent: () => import('./coches/coches').then((m) => m.Coches),
+      },
+      {
+        path: 'coches/aceptar',
+        loadComponent: () =>
+          import('./panel/aceptar-coche/aceptar-coche').then((m) => m.AceptarCoche),
+      },
+      {
+        path: 'coches/presupuesto',
+        loadComponent: () =>
+          import('./coches/nuevo-presupuesto/nuevo-presupuesto').then((m) => m.NuevoPresupuesto),
+      },
       // detalle de un coche por su id
-      { path: 'coches/:id', component: DetalleReparacion },
-      { path: 'clientes', component: Clientes },
-      { path: 'clientes/ficha', component: FichaCliente },
-      { path: 'mensajes', component: Mensajes },
-      { path: 'perfil', component: Perfil },
-      { path: 'ajustes/promociones/nueva', component: NuevaPromocion },
+      {
+        path: 'coches/:id',
+        loadComponent: () =>
+          import('./coches/detalle-reparacion/detalle-reparacion').then(
+            (m) => m.DetalleReparacion,
+          ),
+      },
+      {
+        path: 'clientes',
+        loadComponent: () => import('./clientes/clientes').then((m) => m.Clientes),
+      },
+      {
+        path: 'clientes/ficha',
+        loadComponent: () =>
+          import('./clientes/ficha-cliente/ficha-cliente').then((m) => m.FichaCliente),
+      },
+      {
+        path: 'mensajes',
+        loadComponent: () => import('./mensajes/mensajes').then((m) => m.Mensajes),
+      },
+      {
+        path: 'perfil',
+        loadComponent: () => import('./perfil/perfil').then((m) => m.Perfil),
+      },
+      {
+        path: 'ajustes/promociones/nueva',
+        loadComponent: () =>
+          import('./ajustes/nueva-promocion/nueva-promocion').then((m) => m.NuevaPromocion),
+      },
       {
         // pestanas de ajustes como rutas hijas
         path: 'ajustes',
-        component: Ajustes,
+        loadComponent: () => import('./ajustes/ajustes').then((m) => m.Ajustes),
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'horario' },
-          { path: 'horario', component: Horario },
-          { path: 'festivos', component: Festivos },
-          { path: 'vacaciones', component: Vacaciones },
-          { path: 'promociones', component: Promociones },
+          {
+            path: 'horario',
+            loadComponent: () => import('./ajustes/horario/horario').then((m) => m.Horario),
+          },
+          {
+            path: 'festivos',
+            loadComponent: () => import('./ajustes/festivos/festivos').then((m) => m.Festivos),
+          },
+          {
+            path: 'vacaciones',
+            loadComponent: () =>
+              import('./ajustes/vacaciones/vacaciones').then((m) => m.Vacaciones),
+          },
+          {
+            path: 'promociones',
+            loadComponent: () =>
+              import('./ajustes/promociones/promociones').then((m) => m.Promociones),
+          },
         ],
       },
     ],
