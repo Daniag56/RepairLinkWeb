@@ -14,6 +14,14 @@
   --text-cifra: 34px;
   --text-portada: 40px;
 
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
+  --text-3xl--line-height: normal;
+
   --color-marino: #17394a;
   --color-petroleo: #2c6475;
   --color-naranja: #e8792b;
@@ -87,7 +95,7 @@
   }
 
   .btn-secundario {
-    @apply cursor-pointer rounded-xl border border-[#dce3e6] bg-white px-5 py-[15px] text-base font-bold whitespace-nowrap text-marino;
+    @apply cursor-pointer rounded-xl border-[1.5px] border-marino bg-white px-5 py-[15px] text-base font-bold whitespace-nowrap text-marino;
   }
 
   .etiqueta {

@@ -1,22 +1,23 @@
-
 <div class="flex items-center gap-4 border-b border-separador px-6 py-4 last:border-b-0">
-  <div class="flex min-w-16 flex-col items-center">
-    <span class="text-sm font-bold text-marino">{{ hora() }}</span>
+  <div class="flex h-[22px] w-14 shrink-0 items-center">
+    <span class="text-base font-bold text-marino">{{ hora() }}</span>
   </div>
 
-  <div class="min-w-0 flex-1">
-    <p class="truncate text-sm font-semibold text-marino">
+  <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+    <p class="truncate text-[15px] font-semibold text-texto">
       {{ cliente() }}
     </p>
-    <p class="mt-1 text-sm text-texto-suave">
+    <p class="text-[13px] text-texto-suave">
       {{ vehiculo() }} · {{ motivo() }}
     </p>
   </div>
 
   @if (estado() === 'En taller') {
-    <span class="badge-verde shrink-0">{{ estado() }}</span>
+    <span class="badge-verde shrink-0">✓ {{ estado() }}</span>
   } @else if (estado() === 'Por llegar') {
     <span class="badge-azul shrink-0">{{ estado() }}</span>
+  } @else if (estado() === 'Pendiente') {
+    <a routerLink="/coches/aceptar" class="shrink-0 cursor-pointer rounded-full bg-marino px-3.5 py-[9px] text-[13px] font-semibold text-white">Aceptar coche</a>
   } @else {
     <span class="badge-naranja shrink-0">{{ estado() }}</span>
   }

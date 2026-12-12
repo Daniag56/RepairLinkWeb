@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './auth/auth-guard';
 
 export const routes: Routes = [
-  // login solo sin sesion
+  // login, registro y recuperar contrasena solo sin sesion
   {
     path: 'login',
     loadComponent: () => import('./auth/login/login').then((m) => m.Login),
@@ -12,6 +12,7 @@ export const routes: Routes = [
     path: 'registro',
     loadComponent: () =>
       import('./auth/registro-acceso/registro-acceso').then((m) => m.RegistroAcceso),
+    canActivate: [guestGuard],
   },
   {
     path: 'registro/taller',
@@ -22,6 +23,7 @@ export const routes: Routes = [
     path: 'registro/completado',
     loadComponent: () =>
       import('./auth/registro-completado/registro-completado').then((m) => m.RegistroCompletado),
+    canActivate: [authGuard],
   },
   {
     path: 'recuperar',
@@ -29,16 +31,19 @@ export const routes: Routes = [
       import('./auth/recuperar-contrasena/recuperar-contrasena').then(
         (m) => m.RecuperarContrasena,
       ),
+    canActivate: [guestGuard],
   },
   {
     path: 'recuperar/correo',
     loadComponent: () =>
       import('./auth/revisa-correo/revisa-correo').then((m) => m.RevisaCorreo),
+    canActivate: [guestGuard],
   },
   {
     path: 'recuperar/nueva',
     loadComponent: () =>
       import('./auth/nueva-contrasena/nueva-contrasena').then((m) => m.NuevaContrasena),
+    canActivate: [guestGuard],
   },
   {
     path: 'estilos',
