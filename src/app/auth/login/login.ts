@@ -33,8 +33,14 @@ export class Login {
     const {email,password} = this.loginForm.getRawValue();
 
     this.auth.login(email, password).subscribe({
-      next: () => {
+      next: (respuesta) => {
+        //un cliente no puede entrar a la web, solo usuarios con rol Taller
+        if (respuesta.user.role === 'TALLER') {
         this.router.navigate(['/panel']);
+      }else{
+        this.enviando.set(false);
+        this.error.set('Esta web es solo para talleres, no para clientes.');
+        }
       },
       error: (err:HttpErrorResponse) => {
         this.enviando.set(false);

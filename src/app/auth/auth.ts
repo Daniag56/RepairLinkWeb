@@ -10,13 +10,15 @@ export class Auth {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/auth`;
 
-  // hace login y guarda el token y el usuario en localStorage
+  // hace login y guarda el token y el usuario en localStorage, solo si el rol es TALLER
   login(email: string, password: string): Observable<Respuesta> {
     return this.http.post<Respuesta>(`${this.url}/login`, {email,password})
     .pipe(
       tap((respuesta) => {
-        localStorage.setItem('token',respuesta.token);
-        localStorage.setItem('usuario',JSON.stringify(respuesta.user))
+        if (respuesta.user.role === 'TALLER'){
+          localStorage.setItem('token',respuesta.token);
+          localStorage.setItem('usuario',JSON.stringify(respuesta.user))
+        }
       })
     )
   }
