@@ -23,7 +23,7 @@ export class Coches implements OnInit {
   }
 
   get listos(): number{
-    return this.coches.filter(coche => coche.estado === 'listo').length;
+    return this.coches.filter(coche => coche.estado === 'LISTO').length;
   }
 
   // abre el detalle del coche pulsado

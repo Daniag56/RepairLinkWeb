@@ -1,5 +1,9 @@
-export type EstadoReparacion = 'en_revision' | 'esperando_presupuesto' |
-'piezas_en_camino' |'en_reparacion' | 'listo';
+export type EstadoReparacion =
+  | 'EN_REVISION'
+  | 'ESPERANDO_PRESUPUESTO'
+  | 'PIEZAS_EN_CAMINO'
+  | 'EN_REPARACION'
+  | 'LISTO';
 
 export interface Coche{
   id: number;
@@ -15,11 +19,11 @@ export interface Coche{
 // texto y color de la etiqueta de cada estado
 export const ESTADOS_REPARACION: Record<EstadoReparacion, {texto: string;
 badge: string}> = {
-  en_revision: {texto: 'En revisión', badge: 'badge-azul'},
-  esperando_presupuesto: {texto: 'Esperando presupuesto', badge: 'badge-naranja'},
-  piezas_en_camino: {texto: 'Piezas en camino', badge: 'badge-naranja'},
-  en_reparacion: {texto: 'En reparación', badge: 'badge-naranja'},
-  listo: {texto: 'Listo', badge: 'badge-verde'},
+  EN_REVISION: {texto: 'En revisión', badge: 'badge-azul'},
+  ESPERANDO_PRESUPUESTO: {texto: 'Esperando presupuesto', badge: 'badge-naranja'},
+  PIEZAS_EN_CAMINO: {texto: 'Piezas en camino', badge: 'badge-naranja'},
+  EN_REPARACION: {texto: 'En reparación', badge: 'badge-naranja'},
+  LISTO: {texto: 'Listo', badge: 'badge-verde'},
 
 }
 
