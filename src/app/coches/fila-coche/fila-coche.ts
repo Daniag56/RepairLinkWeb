@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
-import {DatePipe} from '@angular/common';
-import { Coche, ESTADOS_REPARACION } from '../coche';
+import { DatePipe } from '@angular/common';
+import { Coche, ESTADOS_SERVICIO } from '../coche';
+
 @Component({
   imports: [DatePipe],
   selector: 'app-fila-coche',
@@ -9,10 +10,9 @@ import { Coche, ESTADOS_REPARACION } from '../coche';
 })
 export class FilaCoche {
   coche = input.required<Coche>();
-  // avisa al padre del coche pulsado
   seleccionar = output<Coche>();
 
-  estados = ESTADOS_REPARACION;
+  estados = ESTADOS_SERVICIO;
 
   onClickFila(): void {
     this.seleccionar.emit(this.coche());

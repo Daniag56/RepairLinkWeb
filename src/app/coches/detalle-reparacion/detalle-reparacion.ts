@@ -1,11 +1,10 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { switchMap } from 'rxjs';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SinResultados } from '../../compartido/sin-resultados/sin-resultados';
 import { CocheApi } from '../coche-api';
-import { Coche, ESTADOS_REPARACION, EstadoReparacion } from '../coche';
+import { Coche, EstadoServicio, ESTADOS_SERVICIO } from '../coche';
 
 @Component({
   imports: [DatePipe, SinResultados, RouterLink, ReactiveFormsModule],
@@ -15,48 +14,89 @@ import { Coche, ESTADOS_REPARACION, EstadoReparacion } from '../coche';
 })
 export class DetalleReparacion implements OnInit {
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
   private cocheApi = inject(CocheApi);
   private builder = inject(FormBuilder);
 
   coche: Coche | undefined;
-  estadosReparacion = ESTADOS_REPARACION;
+  estadosServicio = ESTADOS_SERVICIO;
+  cargando = true;
+  guardando = false;
+  error = false;
 
   estadoForm = this.builder.nonNullable.group({
-    estado: ['', Validators.required],
+    estado: this.builder.nonNullable.control<EstadoServicio>(
+      'PENDIENTE',
+      Validators.required
+    ),
+    descripcion: ['', Validators.required],
   });
 
+  get servicioActual() {
+    return this.coche?.citas[0]?.servicio ?? null;
+  }
+
   ngOnInit(): void {
-    // coge el id de la url y pide ese coche
-    this.route.params
-      .pipe(
-        switchMap((params) => {
-          return this.cocheApi.getCoche(Number(params['id']));
-        }),
-      )
-      .subscribe((data) => {
-        this.coche = data;
-        if (data) {
-          // pone en el select el estado actual
-          this.estadoForm.setValue({ estado: data.estado });
-        }
+    this.route.params.subscribe(params => {
+      this.cargando = true;
+      this.cocheApi.getCoche(Number(params['id'])).subscribe({
+        next: data => {
+          this.coche = data;
+          this.cargando = false;
+
+          const servicio = this.servicioActual;
+          if (servicio) {
+            this.estadoForm.controls.estado.setValue(servicio.estado);
+          }
+        },
+        error: () => {
+          this.error = true;
+          this.cargando = false;
+        },
       });
+    });
   }
 
   guardarEstado(): void {
-    if (!this.coche || this.estadoForm.invalid) {
+    const servicio = this.servicioActual;
+
+    if (!servicio || this.estadoForm.invalid || this.guardando) {
       return;
     }
 
-    // copia del coche con el estado nuevo
-    const cocheActualizado: Coche = {
-      ...this.coche,
-      // el valor del select como EstadoReparacion
-      estado: this.estadoForm.controls.estado.value as EstadoReparacion,
-    };
+    const { estado, descripcion } = this.estadoForm.getRawValue();
 
-    this.cocheApi.updateCoche(cocheActualizado).subscribe(() => {
-      this.router.navigate(['/coches']);
+    this.guardando = true;
+    this.error = false;
+
+    this.cocheApi.updateServicioEstado(
+      servicio.id,
+      estado,
+      descripcion
+    ).subscribe({
+      next: () => {
+        this.cocheApi.getCoche(this.coche!.id).subscribe({
+          next: data => {
+            this.coche = data;
+            this.guardando = false;
+            this.estadoForm.controls.descripcion.setValue('');
+
+            const servicioActualizado = this.servicioActual;
+            if (servicioActualizado) {
+              this.estadoForm.controls.estado.setValue(
+                servicioActualizado.estado
+              );
+            }
+          },
+          error: () => {
+            this.guardando = false;
+            this.error = true;
+          },
+        });
+      },
+      error: () => {
+        this.guardando = false;
+        this.error = true;
+      },
     });
   }
 }

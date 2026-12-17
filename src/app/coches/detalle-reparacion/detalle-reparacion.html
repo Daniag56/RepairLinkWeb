@@ -1,70 +1,121 @@
-<!-- si no existe el coche sale el @else -->
-@if (coche) {
+@if (cargando) {
+  <div class="px-10 pt-8 text-texto-suave">Cargando reparación...</div>
+} @else if (coche) {
   <div class="flex flex-col gap-6 px-10 pt-8 pb-10">
     <header class="flex items-end justify-between">
       <div class="flex flex-col gap-1 whitespace-nowrap">
-        <p class="text-sm text-texto-suave"><a routerLink="/coches" class="cursor-pointer text-petroleo">Coches en el taller</a> · {{ coche.cliente }}</p>
-        <h1 class="text-[30px] font-bold text-marino">{{ coche.marca }} {{ coche.modelo }} · {{ coche.matricula }}</h1>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <button type="button" class="btn-secundario">Abrir chat</button>
-        <button type="button" class="btn-primario">Crear presupuesto</button>
+        <p class="text-sm text-texto-suave">
+          <a routerLink="/coches" class="cursor-pointer text-petroleo">Coches en el taller</a>
+          · Detalle del vehículo
+        </p>
+        <h1 class="text-[30px] font-bold text-marino">
+          {{ coche.marca }} {{ coche.modelo }} · {{ coche.matricula }}
+        </h1>
       </div>
     </header>
 
     <div class="flex items-start gap-6">
-      <section class="tarjeta flex min-w-0 flex-1 flex-col gap-3 p-6">
-        <div class="flex items-center justify-between"><h2 class="text-lg font-bold text-marino">Estado de la reparación</h2><span [class]="estadosReparacion[coche.estado].badge">{{ estadosReparacion[coche.estado].texto }}</span></div>
+      <section class="tarjeta flex min-w-0 flex-1 flex-col gap-4 p-6">
+        @if (servicioActual; as servicio) {
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-marino">Estado de la reparación</h2>
+            <span [class]="estadosServicio[servicio.estado].badge">
+              {{ estadosServicio[servicio.estado].texto }}
+            </span>
+          </div>
 
-        <div class="flex h-[54px] gap-3.5"><div class="flex flex-col items-center gap-1"><span class="flex size-6 shrink-0 items-center justify-center rounded-md bg-verde-medio"><img src="icons/check-blanco.svg" alt="" class="size-4" /></span><span class="w-0.5 flex-1 bg-verde-medio"></span></div><div class="flex flex-col gap-0.5"><p class="text-[15px] font-semibold text-texto">Coche recibido</p><p class="text-[13px] text-texto-suave">{{ coche.fechaEntrada | date: 'dd/MM/yyyy' }}</p></div></div>
-        <div class="flex h-[54px] gap-3.5"><div class="flex flex-col items-center gap-1"><span class="flex size-6 shrink-0 items-center justify-center rounded-md bg-verde-medio"><img src="icons/check-blanco.svg" alt="" class="size-4" /></span><span class="w-0.5 flex-1 bg-verde-medio"></span></div><div class="flex flex-col gap-0.5"><p class="text-[15px] font-semibold text-texto">Revisión completada</p><p class="text-[13px] text-texto-suave">Discos y pastillas delanteros al límite · 12:40</p></div></div>
-        <div class="flex h-[54px] gap-3.5"><div class="flex flex-col items-center gap-1"><span class="flex size-6 shrink-0 items-center justify-center rounded-md bg-verde-medio"><img src="icons/check-blanco.svg" alt="" class="size-4" /></span><span class="w-0.5 flex-1 bg-verde-medio"></span></div><div class="flex flex-col gap-0.5"><p class="text-[15px] font-semibold text-texto">Presupuesto aceptado</p><p class="text-[13px] text-texto-suave">186,40 € · aceptado desde la app · 13:05</p></div></div>
-        <div class="flex h-[54px] gap-3.5"><div class="flex flex-col items-center gap-1"><span class="flex size-6 shrink-0 items-center justify-center rounded-md bg-verde-medio"><img src="icons/check-blanco.svg" alt="" class="size-4" /></span><span class="w-0.5 flex-1 bg-borde"></span></div><div class="flex flex-col gap-0.5"><p class="text-[15px] font-semibold text-texto">Piezas pedidas</p><p class="text-[13px] text-texto-suave">Pastillas y discos delanteros · Mar 6 oct</p></div></div>
-        <div class="flex h-[54px] gap-3.5"><div class="flex flex-col items-center gap-1"><span class="flex size-6 shrink-0 items-center justify-center rounded-md bg-naranja"><img src="icons/logo-llave.svg" alt="" class="size-4" /></span><span class="w-0.5 flex-1 bg-borde"></span></div><div class="flex flex-col gap-0.5"><p class="text-[15px] font-bold text-naranja-oscuro">En reparación</p><p class="text-[13px] text-texto-suave">{{ coche.trabajo }}</p></div></div>
-        <div class="flex h-[49px] gap-3.5"><span class="size-6 shrink-0 rounded-md border-2 border-borde"></span><div class="flex flex-col gap-0.5"><p class="text-[15px] font-semibold text-texto-suave">Listo para recoger</p><p class="text-[13px] text-texto-suave">Se avisará al cliente automáticamente</p></div></div>
+          <div class="flex flex-col gap-3">
+            <h3 class="font-semibold text-texto">Historial de cambios</h3>
 
-        <form [formGroup]="estadoForm" (ngSubmit)="guardarEstado()" class="flex items-start justify-between gap-4 rounded-xl bg-fondo p-3.5">
-          <label class="min-w-0 flex-1">
-            <span class="etiqueta">Actualizar estado</span>
-            <select formControlName="estado" class="campo">
-              <option value="">Selecciona un estado</option>
-              <option value="en_revision">En revisión</option>
-              <option value="esperando_presupuesto">Esperando presupuesto</option>
-              <option value="piezas_en_camino">Piezas en camino</option>
-              <option value="en_reparacion">En reparación</option>
-              <option value="listo">Listo</option>
-            </select>
-            @if (estadoForm.controls.estado.touched && estadoForm.controls.estado.hasError('required')) {
-              <p class="mt-1.5 text-sm text-rojo">⚠ Selecciona un estado.</p>
+            @if (servicio.historial.length > 0) {
+              @for (evento of servicio.historial; track evento.id) {
+                <div class="flex gap-3 border-b border-borde pb-3">
+                  <span class="mt-1 size-2 shrink-0 rounded-full bg-petroleo"></span>
+                  <div class="flex flex-col gap-1">
+                    <p class="font-semibold text-texto">
+                      {{ estadosServicio[evento.estado].texto }}
+                    </p>
+                    <p class="text-sm text-texto-suave">{{ evento.descripcion }}</p>
+                    <p class="text-xs text-texto-suave">
+                      {{ evento.fecha | date: 'dd/MM/yyyy HH:mm' }}
+                    </p>
+                  </div>
+                </div>
+              }
+            } @else {
+              <p class="text-sm text-texto-suave">Todavía no hay cambios registrados.</p>
             }
-          </label>
-          <button type="submit" class="btn-naranja mt-7 shrink-0" [disabled]="estadoForm.invalid">Guardar y avisar</button>
-        </form>
+          </div>
+
+          <form [formGroup]="estadoForm" (ngSubmit)="guardarEstado()"
+            class="flex flex-col gap-3 rounded-xl bg-fondo p-4">
+            <h3 class="font-semibold text-marino">Actualizar estado</h3>
+
+            <label>
+              <span class="etiqueta">Nuevo estado</span>
+              <select formControlName="estado" class="campo">
+                <option value="PENDIENTE">Pendiente</option>
+                <option value="EN_REVISION">En revisión</option>
+                <option value="EN_REPARACION">En reparación</option>
+                <option value="ESPERANDO_REPUESTOS">Esperando repuestos</option>
+                <option value="COMPLETADO">Completado</option>
+                <option value="CANCELADO">Cancelado</option>
+              </select>
+            </label>
+
+            <label>
+              <span class="etiqueta">Descripción del cambio</span>
+              <textarea
+                formControlName="descripcion"
+                class="campo min-h-20"
+                placeholder="Explica el cambio de estado..."
+              ></textarea>
+            </label>
+
+            @if (estadoForm.controls.descripcion.touched && estadoForm.controls.descripcion.hasError('required')) {
+              <p class="text-sm text-rojo">La descripción es obligatoria.</p>
+            }
+
+            @if (error) {
+              <p class="text-sm text-rojo">No se pudo actualizar el estado. Comprueba los datos e inténtalo de nuevo.</p>
+            }
+
+            <button type="submit" class="btn-naranja self-end"
+              [disabled]="estadoForm.invalid || guardando">
+              {{ guardando ? 'Guardando...' : 'Guardar estado' }}
+            </button>
+          </form>
+        } @else {
+          <h2 class="text-lg font-bold text-marino">Estado de la reparación</h2>
+          <p class="text-sm text-texto-suave">Este coche todavía no tiene un servicio asociado.</p>
+        }
       </section>
 
       <aside class="flex w-[380px] shrink-0 flex-col gap-4">
         <div class="tarjeta flex flex-col gap-3.5 p-6 text-sm">
-          <h2 class="text-lg font-bold text-marino">Vehículo y cliente</h2>
-          <div class="flex justify-between"><span class="text-texto-suave">Cliente</span><a class="cursor-pointer font-semibold text-petroleo">{{ coche.cliente }}</a></div>
-          <div class="flex justify-between"><span class="text-texto-suave">Matrícula</span><span class="font-semibold text-texto">{{ coche.matricula }}</span></div>
-          <div class="flex justify-between"><span class="text-texto-suave">Trabajo</span><span class="font-semibold text-texto">{{ coche.trabajo }}</span></div>
-          <div class="flex justify-between"><span class="text-texto-suave">Entrada</span><span class="font-semibold text-texto">{{ coche.fechaEntrada | date: 'dd/MM/yyyy' }}</span></div>
-        </div>
-        <div class="tarjeta flex flex-col gap-1.5 p-6">
-          <div class="flex items-center justify-between"><h2 class="text-lg font-bold text-marino">Presupuesto</h2><span class="badge-verde">✓ Aceptado</span></div>
-          <p class="text-sm text-texto-suave">Pastillas y discos delanteros</p>
-          <p class="text-2xl font-bold text-marino">186,40 €</p>
-        </div>
-        <div class="tarjeta flex flex-col gap-1.5 p-5">
-          <h2 class="text-[15px] font-bold text-marino">Notas internas</h2>
-          <p class="text-sm text-texto-suave">Revisar también el líquido de frenos al terminar.</p>
+          <h2 class="text-lg font-bold text-marino">Vehículo</h2>
+          <div class="flex justify-between">
+            <span class="text-texto-suave">Matrícula</span>
+            <span class="font-semibold text-texto">{{ coche.matricula }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-texto-suave">Trabajo</span>
+            <span class="font-semibold text-texto">{{ coche.trabajo || 'No indicado' }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-texto-suave">Entrada</span>
+            <span class="font-semibold text-texto">{{ coche.fechaEntrada | date: 'dd/MM/yyyy' }}</span>
+          </div>
         </div>
       </aside>
     </div>
   </div>
 } @else {
   <div class="flex flex-col items-center gap-4 px-10 pt-8 pb-10">
-    <app-sin-resultados titulo="Coche no encontrado" descripcion="No existe ningún coche con ese identificador." />
+    <app-sin-resultados
+      titulo="Coche no encontrado"
+      descripcion="No existe ningún coche con ese identificador."
+    />
     <a routerLink="/coches" class="btn-secundario">Volver a coches</a>
   </div>
 }

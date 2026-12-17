@@ -14,19 +14,30 @@ import { Router } from '@angular/router';
 export class Coches implements OnInit {
   private cocheApi = inject(CocheApi);
   private router = inject(Router);
+
   coches: Coche[] = [];
+  cargando = true;
+  error = false;
 
   ngOnInit(): void {
-    this.cocheApi.getCoches().subscribe((data) => {
-      this.coches = data;
+    this.cocheApi.getCoches().subscribe({
+      next: (data) => {
+        this.coches = data;
+        this.cargando = false;
+      },
+      error: () => {
+        this.error = true;
+        this.cargando = false;
+      },
     });
   }
 
-  get listos(): number{
-    return this.coches.filter(coche => coche.estado === 'LISTO').length;
+  get listos(): number {
+    return this.coches.filter(coche =>
+      coche.citas.some(cita => cita.servicio?.estado === 'COMPLETADO')
+    ).length;
   }
 
-  // abre el detalle del coche pulsado
   onSeleccionarCoche(coche: Coche): void {
     this.router.navigate(['/coches', coche.id]);
   }

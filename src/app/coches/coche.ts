@@ -1,29 +1,53 @@
-export type EstadoReparacion =
+export type EstadoServicio =
+  | 'PENDIENTE'
   | 'EN_REVISION'
-  | 'ESPERANDO_PRESUPUESTO'
-  | 'PIEZAS_EN_CAMINO'
   | 'EN_REPARACION'
-  | 'LISTO';
+  | 'ESPERANDO_REPUESTOS'
+  | 'COMPLETADO'
+  | 'CANCELADO';
 
-export interface Coche{
+export interface HistorialServicio {
+  id: number;
+  estado: EstadoServicio;
+  descripcion: string;
+  fecha: string;
+}
+
+export interface Servicio {
+  id: number;
+  estado: EstadoServicio;
+  fechaInicio: string;
+  fechaFin: string | null;
+  historial: HistorialServicio[];
+}
+
+export interface Cita {
+  id: number;
+  fecha: string;
+  hora: string;
+  motivo: string;
+  estado: string;
+  servicio: Servicio | null;
+}
+
+export interface Coche {
   id: number;
   marca: string;
   modelo: string;
   matricula: string;
-  cliente: string;
-  trabajo: string;
-  estado: EstadoReparacion;
-  fechaEntrada: Date;
+  trabajo: string | null;
+  fechaEntrada: string;
+  citas: Cita[];
 }
 
-// texto y color de la etiqueta de cada estado
-export const ESTADOS_REPARACION: Record<EstadoReparacion, {texto: string;
-badge: string}> = {
-  EN_REVISION: {texto: 'En revisión', badge: 'badge-azul'},
-  ESPERANDO_PRESUPUESTO: {texto: 'Esperando presupuesto', badge: 'badge-naranja'},
-  PIEZAS_EN_CAMINO: {texto: 'Piezas en camino', badge: 'badge-naranja'},
-  EN_REPARACION: {texto: 'En reparación', badge: 'badge-naranja'},
-  LISTO: {texto: 'Listo', badge: 'badge-verde'},
-
-}
-
+export const ESTADOS_SERVICIO: Record<
+  EstadoServicio,
+  { texto: string; badge: string }
+> = {
+  PENDIENTE: { texto: 'Pendiente', badge: 'badge-azul' },
+  EN_REVISION: { texto: 'En revisión', badge: 'badge-azul' },
+  EN_REPARACION: { texto: 'En reparación', badge: 'badge-naranja' },
+  ESPERANDO_REPUESTOS: { texto: 'Esperando repuestos', badge: 'badge-naranja' },
+  COMPLETADO: { texto: 'Completado', badge: 'badge-verde' },
+  CANCELADO: { texto: 'Cancelado', badge: 'badge-naranja' },
+};
