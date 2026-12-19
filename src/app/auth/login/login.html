@@ -70,6 +70,10 @@
         }
       </button>
 
+      @if (enviando()) {
+        <p class="text-center text-sm text-texto-suave">La primera vez puede tardar hasta un minuto.</p>
+      }
+
       <p class="text-center text-sm text-texto-suave">¿Tu taller aún no está en RepairLink? <a routerLink="/registro" class="cursor-pointer font-semibold text-marino">Regístralo</a></p>
     </form>
 
