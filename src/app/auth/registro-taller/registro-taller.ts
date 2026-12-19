@@ -92,7 +92,7 @@ export class RegistroTaller implements OnInit {
         } else if (err.status === HttpStatusCode.BadRequest) {
           this.error.set('Faltan datos o alguno no es válido. Revisa los dos pasos.');
         } else {
-          this.error.set('No se ha podido conectar con el servidor.');
+          this.error.set('No se ha podido conectar con el servidor. Espera un minuto y prueba otra vez.');
         }
       },
     });

@@ -47,7 +47,7 @@ export class Login {
         if (err.status === 401) {
           this.error.set('Correo o contraseña incorrectos.');
         }else{
-          this.error.set('No se ha podido conectar con el servidor.')
+          this.error.set('No se ha podido conectar con el servidor. Espera un minuto y prueba otra vez.')
         }
       },
     });
