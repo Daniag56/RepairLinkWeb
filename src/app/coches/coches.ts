@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef  } from '@angular/core';
 import { SinResultados } from '../compartido/sin-resultados/sin-resultados';
 import { CocheApi } from './coche-api';
 import { Coche } from './coche';
@@ -14,23 +14,31 @@ import { Router } from '@angular/router';
 export class Coches implements OnInit {
   private cocheApi = inject(CocheApi);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   coches: Coche[] = [];
   cargando = true;
   error = false;
 
-  ngOnInit(): void {
-    this.cocheApi.getCoches().subscribe({
-      next: (data) => {
-        this.coches = data;
-        this.cargando = false;
-      },
-      error: () => {
-        this.error = true;
-        this.cargando = false;
-      },
-    });
-  }
+ngOnInit(): void {
+  this.cocheApi.getCoches().subscribe({
+    next: (data) => {
+      console.log('RESPUESTA API:', data);
+      console.log('NÚMERO DE COCHES:', data.length);
+
+      this.coches = data;
+      this.cdr.detectChanges();
+      console.log('COCHES ASIGNADOS:', this.coches);
+
+      this.cargando = false;
+    },
+    error: (err) => {
+      console.error('ERROR AL CARGAR COCHES:', err);
+      this.error = true;
+      this.cargando = false;
+    },
+  });
+}
 
   get listos(): number {
     return this.coches.filter(coche =>
