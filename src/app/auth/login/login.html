@@ -15,10 +15,8 @@
   <!-- Tarjeta de acceso centrada -->
   <div class="relative flex flex-col items-center gap-8">
     <div class="flex items-center gap-2.5">
-      <div class="flex h-9 items-center justify-center overflow-clip rounded-[10.08px] bg-naranja">
-        <span class="relative block size-5">
-          <img src="icons/logo-llave.svg" alt="" class="absolute top-[0.83px] left-[1.66px] max-w-none" />
-        </span>
+      <div class="flex size-9 items-center justify-center rounded-[10px] bg-naranja">
+        <img src="icons/logo-llave.svg" alt="" />
       </div>
       <p class="text-xl font-bold whitespace-nowrap text-white">Repair<span class="text-naranja-claro">Link</span></p>
     </div>
@@ -30,17 +28,17 @@
       </div>
 
       @if (error()) {
-        <p class="rounded-xl bg-rojo-fondo px-4 py-3 text-sm text-rojo">⚠ {{ error() }}</p>
+        <p class="flex items-center gap-2 rounded-xl bg-rojo-fondo px-4 py-3 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-4 shrink-0" />{{ error() }}</p>
       }
 
       <label>
         <span class="etiqueta">Correo del taller</span>
         <input type="email" formControlName="email" class="campo" placeholder="taller@correo.com" />
         @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('required')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el correo.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe el correo.</p>
         }
         @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('email')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ El correo no es válido.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />El correo no es válido.</p>
         }
       </label>
 
@@ -48,10 +46,10 @@
         <span class="etiqueta">Contraseña</span>
         <input type="password" formControlName="password" class="campo" placeholder="••••••••" />
         @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ Escribe la contraseña.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe la contraseña.</p>
         }
         @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('minlength')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ La contraseña tiene al menos 8 caracteres.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />La contraseña tiene al menos 8 caracteres.</p>
         }
       </label>
 

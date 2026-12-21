@@ -19,10 +19,10 @@
         <span class="etiqueta">Nombre</span>
         <input type="text" formControlName="name" class="campo" placeholder="Ej.: Antonio" />
         @if (accesoForm.controls.name.touched && accesoForm.controls.name.hasError('required')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ Escribe tu nombre.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe tu nombre.</p>
         }
         @if (accesoForm.controls.name.touched && accesoForm.controls.name.hasError('minlength')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ El nombre tiene al menos 2 letras.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />El nombre tiene al menos 2 letras.</p>
         }
       </label>
       <div class="flex gap-3.5">
@@ -30,10 +30,10 @@
           <span class="etiqueta">Primer apellido</span>
           <input type="text" formControlName="apellido1" class="campo" placeholder="Ej.: Ruiz" />
           @if (accesoForm.controls.apellido1.touched && accesoForm.controls.apellido1.hasError('required')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el primer apellido.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe el primer apellido.</p>
           }
           @if (accesoForm.controls.apellido1.touched && accesoForm.controls.apellido1.hasError('minlength')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Tiene al menos 2 letras.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Tiene al menos 2 letras.</p>
           }
         </label>
         <label class="min-w-0 flex-1">
@@ -46,20 +46,20 @@
           <span class="etiqueta">Correo electrónico</span>
           <input type="email" formControlName="email" class="campo" placeholder="taller@correo.com" />
           @if (accesoForm.controls.email.touched && accesoForm.controls.email.hasError('required')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el correo.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe el correo.</p>
           }
           @if (accesoForm.controls.email.touched && accesoForm.controls.email.hasError('email')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ El correo no es válido.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />El correo no es válido.</p>
           }
         </label>
         <label class="min-w-0 flex-1">
           <span class="etiqueta">Teléfono</span>
           <input type="tel" formControlName="telefono" class="campo" placeholder="+34 600 000 000" />
           @if (accesoForm.controls.telefono.touched && accesoForm.controls.telefono.hasError('required')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el teléfono.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe el teléfono.</p>
           }
           @if (accesoForm.controls.telefono.touched && accesoForm.controls.telefono.hasError('minlength')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Tiene al menos 9 números.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Tiene al menos 9 números.</p>
           }
         </label>
       </div>
@@ -68,17 +68,17 @@
           <span class="etiqueta">Contraseña</span>
           <span class="relative block"><input type="password" formControlName="password" class="campo pr-10" placeholder="Mínimo 8 caracteres" /><img src="icons/ojo.svg" alt="" class="absolute top-4 right-3.5 size-[18px]" /></span>
           @if (accesoForm.controls.password.touched && accesoForm.controls.password.hasError('required')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe la contraseña.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe la contraseña.</p>
           }
           @if (accesoForm.controls.password.touched && accesoForm.controls.password.hasError('minlength')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Mínimo 8 caracteres.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Mínimo 8 caracteres.</p>
           }
         </label>
         <label class="min-w-0 flex-1">
           <span class="etiqueta">Repetir contraseña</span>
           <input type="password" formControlName="repetir" class="campo" placeholder="••••••••" />
           @if (accesoForm.controls.repetir.touched && accesoForm.hasError('contrasenasDistintas')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Las contraseñas no coinciden.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Las contraseñas no coinciden.</p>
           }
         </label>
       </div>
