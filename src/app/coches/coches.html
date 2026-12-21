@@ -1,19 +1,19 @@
 <div class="flex flex-col gap-6 px-10 pt-8 pb-10">
   <header class="flex items-end justify-between">
     <div class="flex flex-col gap-1 whitespace-nowrap">
-      <p class="text-sm text-texto-suave">{{ coches.length }} coches · {{ listos }} listos para entregar</p>
+      <p class="text-sm text-texto-suave">{{ coches().length }} coches · {{ listos() }} listos para entregar</p>
       <h1 class="text-[30px] font-bold text-marino">Coches en el taller</h1>
     </div>
     <button type="button" class="btn-primario">+ Aceptar coche</button>
   </header>
 
   <div class="flex items-center gap-2">
-    <button type="button" class="chip-activo">Todos · {{ coches.length }}</button>
+    <button type="button" class="chip-activo">Todos · {{ coches().length }}</button>
     <button type="button" class="chip-inactivo">En revisión · 2</button>
     <button type="button" class="chip-inactivo">Esperando presupuesto · 1</button>
     <button type="button" class="chip-inactivo">Piezas en camino · 1</button>
     <button type="button" class="chip-inactivo">En reparación · 1</button>
-    <button type="button" class="chip-inactivo">Listos · {{ listos }}</button>
+    <button type="button" class="chip-inactivo">Listos · {{ listos() }}</button>
   </div>
 
   <section class="tarjeta flex flex-col">
@@ -22,7 +22,7 @@
     </div>
 
     <!-- sin borde en la ultima fila, (seleccionar) abre el detalle -->
-    @for (coche of coches; track coche.id; let ultimo = $last) {
+    @for (coche of coches(); track coche.id; let ultimo = $last) {
       <app-fila-coche class="border-separador" [class.border-b]="!ultimo" [coche]="coche" (seleccionar)="onSeleccionarCoche($event)" />
     } @empty {
       <app-sin-resultados titulo="No hay coches en el taller" descripcion="Cuando aceptes un coche aparecerá aquí." />

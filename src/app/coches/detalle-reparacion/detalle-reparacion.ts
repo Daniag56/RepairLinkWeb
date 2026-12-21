@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SinResultados } from '../../compartido/sin-resultados/sin-resultados';
@@ -17,11 +17,11 @@ export class DetalleReparacion implements OnInit {
   private cocheApi = inject(CocheApi);
   private builder = inject(FormBuilder);
 
-  coche: Coche | undefined;
+  coche = signal<Coche | undefined>(undefined);
   estadosServicio = ESTADOS_SERVICIO;
-  cargando = true;
-  guardando = false;
-  error = false;
+  cargando = signal(true);
+  guardando = signal(false);
+  error = signal(false);
 
   estadoForm = this.builder.nonNullable.group({
     estado: this.builder.nonNullable.control<EstadoServicio>(
@@ -31,42 +31,40 @@ export class DetalleReparacion implements OnInit {
     descripcion: ['', Validators.required],
   });
 
-  get servicioActual() {
-    return this.coche?.citas[0]?.servicio ?? null;
-  }
+  servicioActual = computed(() => this.coche()?.citas[0]?.servicio ?? null);
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {
-      this.cargando = true;
+      this.cargando.set(true);
       this.cocheApi.getCoche(Number(params['id'])).subscribe({
         next: data => {
-          this.coche = data;
-          this.cargando = false;
+          this.coche.set(data);
+          this.cargando.set(false);
 
-          const servicio = this.servicioActual;
+          const servicio = this.servicioActual();
           if (servicio) {
             this.estadoForm.controls.estado.setValue(servicio.estado);
           }
         },
         error: () => {
-          this.error = true;
-          this.cargando = false;
+          this.error.set(true);
+          this.cargando.set(false);
         },
       });
     });
   }
 
   guardarEstado(): void {
-    const servicio = this.servicioActual;
+    const servicio = this.servicioActual();
 
-    if (!servicio || this.estadoForm.invalid || this.guardando) {
+    if (!servicio || this.estadoForm.invalid || this.guardando()) {
       return;
     }
 
     const { estado, descripcion } = this.estadoForm.getRawValue();
 
-    this.guardando = true;
-    this.error = false;
+    this.guardando.set(true);
+    this.error.set(false);
 
     this.cocheApi.updateServicioEstado(
       servicio.id,
@@ -74,13 +72,13 @@ export class DetalleReparacion implements OnInit {
       descripcion
     ).subscribe({
       next: () => {
-        this.cocheApi.getCoche(this.coche!.id).subscribe({
+        this.cocheApi.getCoche(this.coche()!.id).subscribe({
           next: data => {
-            this.coche = data;
-            this.guardando = false;
+            this.coche.set(data);
+            this.guardando.set(false);
             this.estadoForm.controls.descripcion.setValue('');
 
-            const servicioActualizado = this.servicioActual;
+            const servicioActualizado = this.servicioActual();
             if (servicioActualizado) {
               this.estadoForm.controls.estado.setValue(
                 servicioActualizado.estado
@@ -88,14 +86,14 @@ export class DetalleReparacion implements OnInit {
             }
           },
           error: () => {
-            this.guardando = false;
-            this.error = true;
+            this.guardando.set(false);
+            this.error.set(true);
           },
         });
       },
       error: () => {
-        this.guardando = false;
-        this.error = true;
+        this.guardando.set(false);
+        this.error.set(true);
       },
     });
   }

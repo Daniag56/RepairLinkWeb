@@ -1,6 +1,6 @@
-@if (cargando) {
+@if (cargando()) {
   <div class="px-10 pt-8 text-texto-suave">Cargando reparación...</div>
-} @else if (coche) {
+} @else if (coche(); as coche) {
   <div class="flex flex-col gap-6 px-10 pt-8 pb-10">
     <header class="flex items-end justify-between">
       <div class="flex flex-col gap-1 whitespace-nowrap">
@@ -16,7 +16,7 @@
 
     <div class="flex items-start gap-6">
       <section class="tarjeta flex min-w-0 flex-1 flex-col gap-4 p-6">
-        @if (servicioActual; as servicio) {
+        @if (servicioActual(); as servicio) {
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold text-marino">Estado de la reparación</h2>
             <span [class]="estadosServicio[servicio.estado].badge">
@@ -76,13 +76,13 @@
               <p class="text-sm text-rojo">La descripción es obligatoria.</p>
             }
 
-            @if (error) {
+            @if (error()) {
               <p class="text-sm text-rojo">No se pudo actualizar el estado. Comprueba los datos e inténtalo de nuevo.</p>
             }
 
             <button type="submit" class="btn-naranja self-end"
-              [disabled]="estadoForm.invalid || guardando">
-              {{ guardando ? 'Guardando...' : 'Guardar estado' }}
+              [disabled]="estadoForm.invalid || guardando()">
+              {{ guardando() ? 'Guardando...' : 'Guardar estado' }}
             </button>
           </form>
         } @else {
