@@ -16,13 +16,13 @@
         <p class="text-[15px] text-texto-suave">Paso 2 de 2 · Así te verán los clientes</p>
       </div>
       @if (error()) {
-        <p class="rounded-xl bg-rojo-fondo px-4 py-3 text-sm text-rojo">⚠ {{ error() }}</p>
+        <p class="flex items-center gap-2 rounded-xl bg-rojo-fondo px-4 py-3 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-4 shrink-0" />{{ error() }}</p>
       }
       <label>
         <span class="etiqueta">Nombre del taller</span>
         <input type="text" formControlName="nombreTaller" class="campo" placeholder="Ej.: Talleres Hermanos Ruiz" />
         @if (tallerForm.controls.nombreTaller.touched && tallerForm.controls.nombreTaller.hasError('required')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el nombre del taller.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe el nombre del taller.</p>
         }
       </label>
       <div class="flex gap-3.5">
@@ -30,17 +30,17 @@
           <span class="etiqueta">CIF</span>
           <input type="text" formControlName="cif" class="campo" placeholder="B12345678" />
           @if (tallerForm.controls.cif.touched && tallerForm.controls.cif.hasError('required')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el CIF.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe el CIF.</p>
           }
           @if (tallerForm.controls.cif.touched && tallerForm.controls.cif.hasError('pattern')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Son 9 letras o números.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Son 9 letras o números.</p>
           }
         </label>
         <label class="min-w-0 flex-1">
           <span class="etiqueta">Horario</span>
           <input type="text" formControlName="horarioTaller" class="campo" placeholder="L-V 9:00-19:00" />
           @if (tallerForm.controls.horarioTaller.touched && tallerForm.controls.horarioTaller.hasError('required')) {
-            <p class="mt-1.5 text-sm text-rojo">⚠ Escribe el horario.</p>
+            <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe el horario.</p>
           }
         </label>
       </div>
@@ -48,7 +48,7 @@
         <span class="etiqueta">Dirección</span>
         <input type="text" formControlName="direccionTaller" class="campo" placeholder="Calle, número, código postal y ciudad" />
         @if (tallerForm.controls.direccionTaller.touched && tallerForm.controls.direccionTaller.hasError('required')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ Escribe la dirección.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Escribe la dirección.</p>
         }
       </label>
       <div>
@@ -59,7 +59,7 @@
           }
         </div>
         @if (tallerForm.controls.servicios.touched && tallerForm.controls.servicios.hasError('required')) {
-          <p class="mt-1.5 text-sm text-rojo">⚠ Elige al menos un servicio.</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-sm text-rojo"><img src="icons/aviso.svg" alt="" class="size-3.5 shrink-0" />Elige al menos un servicio.</p>
         }
       </div>
       <div class="flex gap-3">

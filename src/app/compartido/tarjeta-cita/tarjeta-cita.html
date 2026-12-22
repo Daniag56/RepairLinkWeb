@@ -13,7 +13,7 @@
   </div>
 
   @if (estado() === 'En taller') {
-    <span class="badge-verde shrink-0">✓ {{ estado() }}</span>
+    <span class="badge-verde flex shrink-0 items-center gap-1"><img src="icons/check-verde.svg" alt="" class="size-3" />{{ estado() }}</span>
   } @else if (estado() === 'Por llegar') {
     <span class="badge-azul shrink-0">{{ estado() }}</span>
   } @else if (estado() === 'Pendiente') {
